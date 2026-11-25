@@ -11,12 +11,12 @@ CyberSafe est un site web pédagogique de sensibilisation à la cybersécurité.
 
 ## Fonctionnalités
 
-- **Accueil** : présentation du projet et des bonnes pratiques.
-- **Testeur de mots de passe** : évaluation indicative en local, avec critères, niveau et conseils.
-- **Phishing** : exemples fictifs accompagnés d’analyses pédagogiques interactives.
-- **Accueil** : mini-glossaire et scénarios interactifs pour s’entraîner aux bons réflexes.
-- **Quiz** : dix questions, progression des réponses, calcul du score, correction expliquée et redémarrage.
-- **Journal de projet** : bilan des réalisations et vérifications du jour 1.
+- **Accueil** : présentation du projet, bonnes pratiques, mini-glossaire avec recherche, scénarios interactifs, mini-jeu « Spot the phish » et check-list de sécurité enregistrée localement.
+- **Testeur de mots de passe** : évaluation indicative en local, avec critères, niveau, conseils, générateur de mot de passe et copie.
+- **Phishing** : exemples fictifs accompagnés d’analyses pédagogiques interactives et d’un exercice de détection de fausse URL de banque.
+- **Wi-Fi & réseaux** : bons et mauvais réflexes sur les réseaux publics et à la maison.
+- **Quiz** : dix questions tirées au hasard parmi quinze, progression, meilleur score conservé, correction expliquée et redémarrage.
+- **Journal de projet** : bilan des réalisations des jours 1 et 2.
 
 ## Technologies et dépendances
 
@@ -31,6 +31,8 @@ CyberSafe/
 ├── password.html
 ├── phishing.html
 ├── quiz.html
+├── wifi.html
+├── favicon.svg
 ├── css/
 │   └── style.css
 ├── js/
@@ -99,4 +101,13 @@ CyberSafe/
 - Nouvelle image de bannière pour la page phishing, en lien direct avec la cybersécurité (cadenas et bouclier sur un écran).
 - Mise à jour des textes alternatifs (`alt`) pour refléter les nouvelles images.
 - Vérification de chaque nouvelle URL d’image avant de l’intégrer au site.
-- Passage en revue de toutes les images du site : les deux cartes Unsplash cassées de la page d’accueil (cadenas et phishing) ont été remplacées par des images vérifiées. Toutes les images des cinq pages sont désormais accessibles (HTTP 200).
+- Passage en revue de toutes les images du site : les deux cartes Unsplash cassées de la page d’accueil ont été remplacées ; toutes les images des pages sont désormais accessibles (HTTP 200).
+- Ajout d’un thème clair / sombre avec préférence conservée dans le navigateur.
+- Ajout d’un menu compact (bouton ☰) pour les petits écrans.
+- Ajout d’un favicon SVG et de balises Open Graph sur chaque page.
+- Ajout d’un générateur de mot de passe local (longueur, types de caractères, copie) sur la page mots de passe.
+- Enrichissement du quiz : quinze questions avec dix tirées au hasard à chaque partie et meilleur score conservé localement.
+- Création de la page « Wi-Fi & réseaux » et mise à jour de la navigation sur toutes les pages.
+- Ajout du jeu « Spot the phish » et d’une check-list de sécurité interactive sur l’accueil.
+- Ajout d’une recherche instantanée dans le glossaire et d’un exercice de détection de fausse URL de banque sur la page phishing.
+- Vérifications du jour : `node --check` sur les quatre fichiers JavaScript, contrôle automatique de la cohérence des pages (présence du menu, du thème, du lien Wi-Fi, du favicon et de l’attribut `aria-current`) et de l’implémentation des nouvelles fonctionnalités (générateur, meilleur score du quiz, check-list, jeu Spot the phish, scénario banque).

@@ -70,3 +70,81 @@ toggleButton.addEventListener("click", () => {
     toggleButton.textContent = isVisible ? "Afficher" : "Masquer";
     toggleButton.setAttribute("aria-pressed", String(!isVisible));
 });
+
+// Password generator (local, crypto-based)
+const generatorLength = document.querySelector("#generator-length");
+const generatorLengthValue = document.querySelector("#generator-length-value");
+const generatorUpper = document.querySelector("#generator-upper");
+const generatorNumber = document.querySelector("#generator-number");
+const generatorSymbol = document.querySelector("#generator-symbol");
+const generatorOutput = document.querySelector("#generator-output");
+const generatorGenerate = document.querySelector("#generator-generate");
+const generatorCopy = document.querySelector("#generator-copy");
+const generatorStatus = document.querySelector("#generator-status");
+
+if (generatorOutput) {
+    const randomInt = (max) => {
+        const random = new Uint32Array(1);
+        crypto.getRandomValues(random);
+        return random[0] % max;
+    };
+
+    const pick = (characters, count) => {
+        let result = "";
+        for (let index = 0; index < count; index += 1) result += characters[randomInt(characters.length)];
+        return result;
+    };
+
+    const shuffle = (text) => {
+        const letters = [...text];
+        for (let index = letters.length - 1; index > 0; index -= 1) {
+            const swap = randomInt(index + 1);
+            [letters[index], letters[swap]] = [letters[swap], letters[index]];
+        }
+        return letters.join("");
+    };
+
+    const generatePassword = () => {
+        const length = Number(generatorLength.value);
+        const lower = "abcdefghijkmnopqrstuvwxyz";
+        const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+        const digits = "23456789";
+        const symbols = "!@#$%*+-?";
+
+        const pools = [lower];
+        if (generatorUpper.checked) pools.push(upper);
+        if (generatorNumber.checked) pools.push(digits);
+        if (generatorSymbol.checked) pools.push(symbols);
+
+        let password = pools.map((pool) => pick(pool, 1)).join("");
+        password += pick(pools.join(""), Math.max(0, length - password.length));
+        generatorOutput.value = shuffle(password).slice(0, length);
+        generatorStatus.textContent = "Exemple généré localement. Ne l’utilisez pas tel quel : recréez-en un dans un gestionnaire de mots de passe.";
+    };
+
+    generatorLength.addEventListener("input", () => {
+        generatorLengthValue.textContent = generatorLength.value;
+    });
+    generatorGenerate.addEventListener("click", generatePassword);
+    generatorLength.addEventListener("change", generatePassword);
+    generatorUpper.addEventListener("change", generatePassword);
+    generatorNumber.addEventListener("change", generatePassword);
+    generatorSymbol.addEventListener("change", generatePassword);
+
+    generatorCopy.addEventListener("click", async () => {
+        if (!generatorOutput.value) {
+            generatorStatus.textContent = "Générez d’abord un exemple.";
+            return;
+        }
+        try {
+            await navigator.clipboard.writeText(generatorOutput.value);
+            generatorStatus.textContent = "Copié dans le presse-papiers (exemple fictif).";
+        } catch {
+            generatorOutput.select();
+            document.execCommand("copy");
+            generatorStatus.textContent = "Copié (exemple fictif).";
+        }
+    });
+
+    generatePassword();
+}

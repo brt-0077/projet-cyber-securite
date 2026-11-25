@@ -3,27 +3,33 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Journal de projet CyberSafe : bilan des réalisations du jour 1.">
-    <title>Journal de projet — Jour 1 | CyberSafe</title>
+    <meta name="description" content="Journal de projet CyberSafe : bilan des réalisations du jour 1 et du jour 2.">
+    <title>Journal de projet | CyberSafe</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="site-header">
         <div class="container nav-content">
             <a class="logo" href="index.html" aria-label="CyberSafe, accueil"><span aria-hidden="true">◈</span> CyberSafe</a>
-            <nav aria-label="Navigation principale">
-                <ul class="nav-links">
-                    <li><a href="index.html">Accueil</a></li>
-                    <li><a href="password.html">Mots de passe</a></li>
-                    <li><a href="phishing.html">Phishing</a></li>
-                    <li><a href="quiz.html">Quiz</a></li>
-                </ul>
-            </nav>
+            <div class="header-tools">
+                <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="password.html">Mots de passe</a></li>
+                        <li><a href="phishing.html">Phishing</a></li>
+                        <li><a href="wifi.html">Wi-Fi & réseaux</a></li>
+                        <li><a href="quiz.html">Quiz</a></li>
+                    </ul>
+                </nav>
+                <button class="icon-button" id="theme-toggle" type="button" aria-label="Activer le mode clair">☀️</button>
+                <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">☰</button>
+            </div>
         </div>
     </header>
     <main>
         <section class="page-intro container">
-            <p class="eyebrow">Journal de projet · Jour 1</p>
+            <p class="eyebrow">Journal de projet · Jour 1 &amp; Jour 2</p>
             <h1>CyberSafe : <span class="gradient-text">bilan de la journée</span></h1>
             <p>Cette première journée a permis de construire la base du site et de mettre en place ses principales activités pédagogiques.</p>
         </section>
@@ -63,6 +69,22 @@
                 <a class="button" href="index.html">Retour à l’accueil <span aria-hidden="true">→</span></a>
                 <a class="button button-secondary" href="quiz.html">Essayer le quiz</a>
             </div>
+
+            <article class="panel" style="margin-top: 20px;">
+                <h2>Jour 2 — Améliorations et corrections</h2>
+                <ul class="journal-list">
+                    <li><strong>Images réparées :</strong> remplacement des bannières et cartes pointant vers des photos Unsplash supprimées (erreurs 404), avec vérification de chaque nouvelle URL.</li>
+                    <li><strong>Thème clair / sombre :</strong> bouton dans l’en-tête, préférence conservée dans le navigateur.</li>
+                    <li><strong>Menu mobile :</strong> bouton ☰ qui déplie la navigation sur les petits écrans.</li>
+                    <li><strong>Favicon et partage :</strong> icône de bouclier en SVG et balises Open Graph sur chaque page.</li>
+                    <li><strong>Générateur de mot de passe :</strong> longueur et types de caractères au choix, copie locale, crypto du navigateur.</li>
+                    <li><strong>Quiz enrichi :</strong> quinze questions avec dix tirées au hasard à chaque partie, et meilleur score conservé.</li>
+                    <li><strong>Nouvelle page Wi-Fi &amp; réseaux :</strong> bons et mauvais réflexes sur les réseaux publics et à la maison.</li>
+                    <li><strong>Nouveaux exercices :</strong> jeu « Spot the phish » sur l’accueil, scénario de la fausse URL de banque sur la page phishing, recherche dans le glossaire et check-list de sécurité interactive.</li>
+                    <li><strong>Navigation mise à jour :</strong> le nouveau lien Wi-Fi figure dans le menu et les pieds de page de toutes les pages.</li>
+                    <li><strong>Vérification automatique :</strong> syntaxe `node --check` des quatre scripts, et script de contrôle de cohérence (menu, thème, lien Wi-Fi, favicon, `aria-current`, présence du générateur, du meilleur score, de la check-list, du jeu et du scénario banque) : tout est validé.</li>
+                </ul>
+            </article>
         </section>
     </main>
     <footer class="site-footer">

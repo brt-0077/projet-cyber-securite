@@ -4,7 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="CyberSafe, un site pédagogique pour apprendre les bases de la cybersécurité.">
+    <meta property="og:title" content="CyberSafe — Apprendre la cybersécurité">
+    <meta property="og:description" content="Testez vos mots de passe, repérez le phishing et révisez avec un quiz.">
+    <meta property="og:type" content="website">
     <title>CyberSafe — Apprendre la cybersécurité</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 </head>
@@ -12,14 +16,19 @@
     <header class="site-header">
         <div class="container nav-content">
             <a class="logo" href="index.html" aria-label="CyberSafe, accueil"><span aria-hidden="true">◈</span> CyberSafe</a>
-            <nav aria-label="Navigation principale">
-                <ul class="nav-links">
-                    <li><a class="active" aria-current="page" href="index.html">Accueil</a></li>
-                    <li><a href="password.html">Mots de passe</a></li>
-                    <li><a href="phishing.html">Phishing</a></li>
-                    <li><a href="quiz.html">Quiz</a></li>
-                </ul>
-            </nav>
+            <div class="header-tools">
+                <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+                    <ul class="nav-links">
+                        <li><a class="active" aria-current="page" href="index.html">Accueil</a></li>
+                        <li><a href="password.html">Mots de passe</a></li>
+                        <li><a href="phishing.html">Phishing</a></li>
+                        <li><a href="wifi.html">Wi-Fi & réseaux</a></li>
+                        <li><a href="quiz.html">Quiz</a></li>
+                    </ul>
+                </nav>
+                <button class="icon-button" id="theme-toggle" type="button" aria-label="Activer le mode clair">☀️</button>
+                <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">☰</button>
+            </div>
         </div>
     </header>
 
@@ -138,6 +147,10 @@
                     <p class="eyebrow">Les mots à connaître</p>
                     <h2>Mini-glossaire cybersécurité</h2>
                     <p>Quelques termes utiles pour comprendre les conseils et les menaces du quotidien.</p>
+                    <div class="glossary-search">
+                        <label class="form-label" for="glossary-search">Rechercher un terme</label>
+                        <input class="text-input" id="glossary-search" type="search" placeholder="Ex. phishing, chiffrement…" autocomplete="off">
+                    </div>
                 </div>
                 <dl class="glossary-grid">
                     <div class="glossary-card">
@@ -165,6 +178,7 @@
                         <dd>Copie de fichiers conservée séparément pour pouvoir les récupérer après une perte ou un incident.</dd>
                     </div>
                 </dl>
+                <p class="glossary-empty is-hidden" id="glossary-empty">Aucun terme ne correspond à votre recherche.</p>
             </div>
         </section>
 
@@ -198,6 +212,34 @@
                         </div>
                         <p class="scenario-feedback" data-scenario-feedback="usb" aria-live="polite"></p>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Mini-jeu</p>
+                    <h2>Spot the phish : trouvez les indices</h2>
+                    <p>Dans chaque faux message, cliquez sur les zones suspectes pour marquer des points.</p>
+                </div>
+                <div class="panel phish-game-panel">
+                    <div class="phish-game" id="phish-game">
+                        <article class="phish-mail" data-phish-mail>
+                            <div class="message-meta"><span><strong>De :</strong> service.comptes@banque-securite-verif.net</span><span><strong>Objet :</strong> Votre compte sera fermé sous 24 h</span></div>
+                            <p>Cher client, en raison d’une <button class="phish-hint" type="button" data-phish-index="0" data-phish-answer="true">mise à jour de sécurité urgente</button>, votre compte sera désactivé. Connectez-vous via le lien : <button class="phish-hint" type="button" data-phish-index="1" data-phish-answer="true">http://banque-verification.miseajour-compte.net</button>. Ne répondez pas à ce message automatique.</p>
+                            <p class="phish-reveal is-hidden" data-phish-reveal="0">✓ Indice trouvé : l’urgence artificielle sert à faire agir sans réfléchir.</p>
+                            <p class="phish-reveal is-hidden" data-phish-reveal="1">✓ Indice trouvé : l’adresse du lien ne correspond pas au domaine officiel de la banque.</p>
+                        </article>
+                        <article class="phish-mail" data-phish-mail>
+                            <div class="message-meta"><span><strong>De :</strong> colis.info@suivi-express-livraison.net</span><span><strong>Objet :</strong> Colis bloqué en douane</span></div>
+                            <p>Bonjour, votre colis n°<button class="phish-hint" type="button" data-phish-index="2" data-phish-answer="true">#0-ZK4471-DDFR-9X</button> est retenu. Payez <button class="phish-hint" type="button" data-phish-index="3" data-phish-answer="true">1,99 € immédiatement</button> pour le débloquer, sinon il sera détruit.</p>
+                            <p class="phish-reveal is-hidden" data-phish-reveal="2">✓ Indice trouvé : un numéro de suivi au format incohérient et invérifiable.</p>
+                            <p class="phish-reveal is-hidden" data-phish-reveal="3">✓ Indice trouvé : un petit paiement demandé en urgence, souvent pour obtenir des coordonnées bancaires.</p>
+                        </article>
+                        <p class="phish-score" id="phish-score" aria-live="polite">Indices trouvés : 0 / 4</p>
+                        <button class="button button-secondary phish-restart" id="phish-restart" type="button">Recommencer le jeu</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -258,6 +300,20 @@
                     <li><span class="check" aria-hidden="true">✓</span><span><strong>Activez l’authentification multifacteur</strong><br>Ajoutez une vérification supplémentaire à vos comptes.</span></li>
                     <li><span class="check" aria-hidden="true">✓</span><span><strong>Installez les mises à jour</strong><br>Elles corrigent notamment des failles de sécurité connues.</span></li>
                 </ul>
+                <div class="panel" style="margin-top: 30px;">
+                    <h2>Ma check-list de sécurité</h2>
+                    <p class="muted">Cochez ce que vous avez déjà mis en place. Votre progression est enregistrée dans votre navigateur uniquement.</p>
+                    <ul class="checklist" id="checklist">
+                        <li><label class="checklist-item"><input type="checkbox" data-check="unique"> <span>Je utilise des mots de passe uniques (ou un gestionnaire)</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" data-check="mfa"> <span>J’active l’authentification multifacteur où c’est possible</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" data-check="updates"> <span>Je mets à jour mes appareils et mes applications</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" data-check="backup"> <span>Je sauvegarde mes fichiers importants ailleurs que sur l’appareil</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" data-check="links"> <span>Je vérifie expéditeur et liens avant de cliquer</span></label></li>
+                        <li><label class="checklist-item"><input type="checkbox" data-check="lock"> <span>Je verrouille mon écran quand je m’éloigne</span></label></li>
+                    </ul>
+                    <p class="checklist-progress" id="checklist-progress" aria-live="polite">Progression : 0 / 6</p>
+                    <button class="button button-secondary checklist-reset" id="checklist-reset" type="button">Réinitialiser la check-list</button>
+                </div>
             </div>
         </section>
     </main>
@@ -265,7 +321,7 @@
     <footer class="site-footer">
         <div class="container footer-content">
             <a class="logo" href="index.html"><span aria-hidden="true">◈</span> CyberSafe</a>
-            <p>Projet scolaire de sensibilisation à la cybersécurité. <a class="text-link" href="jour-1.html">Lire le journal de projet — Jour 1</a>. Les outils sont pédagogiques et ne remplacent pas des solutions spécialisées.</p>
+            <p>Projet scolaire de sensibilisation à la cybersécurité. <a class="text-link" href="jour-1.html">Journal de projet</a> · <a class="text-link" href="password.html">Mots de passe</a> · <a class="text-link" href="phishing.html">Phishing</a> · <a class="text-link" href="wifi.html">Wi-Fi</a> · <a class="text-link" href="quiz.html">Quiz</a>. Les outils sont pédagogiques et ne remplacent pas des solutions spécialisées.</p>
         </div>
     </footer>
 </body>

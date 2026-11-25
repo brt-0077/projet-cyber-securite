@@ -59,7 +59,40 @@ const questions = [
         answer: 1,
         explanation: "Agissez rapidement depuis le site ou l’application officielle, changez tout mot de passe réutilisé et vérifiez les méthodes de récupération.",
     },
+    {
+        question: "Pourquoi éviter d’utiliser le même mot de passe au travail et à la maison ?",
+        choices: ["Pour compliquer la vie de l’employeur", "Pour qu’une fuite dans l’un des contextes ne compromette pas l’autre", "Pour économiser de la mémoire", "Aucune raison particulière"],
+        answer: 1,
+        explanation: "Séparer les contextes limite l’effet domino d’une fuite de mot de passe.",
+    },
+    {
+        question: "Qu’est-ce qu’une phrase de passe (passphrase) ?",
+        choices: ["Un mot de passe très court", "Une suite de mots aléatoires longue et facile à mémoriser", "Un code PIN", "Une question secrète"],
+        answer: 1,
+        explanation: "Une phrase de passe allie longueur et mémorisation, comme « cheval-violette-bureau-92 ».",
+    },
+    {
+        question: "Que faire après avoir installé une application depuis une boutique officielle ?",
+        choices: ["Rien, c’est toujours sûr", "Vérifier les autorisations demandées et les limiter au nécessaire", "Désactiver les mises à jour", "Partager ses identifiants avec l’application"],
+        answer: 1,
+        explanation: "Même sur une boutique officielle, examinez les autorisations demandées et refusez celles qui ne sont pas utiles.",
+    },
+    {
+        question: "Un proche vous envoie un lien inattendu par messagerie. Quel est le meilleur réflexe ?",
+        choices: ["Cliquer, c’est un proche", "Confirmer par un autre canal que le lien est bien de lui avant d’ouvrir", "Le transférer à d’autres amis", "Répondre avec son mot de passe"],
+        answer: 1,
+        explanation: "Le compte d’un proche peut être compromis. Confirmez par un autre moyen avant d’ouvrir le lien.",
+    },
+    {
+        question: "Pourquoi verrouiller son écran quand on s’éloigne ?",
+        choices: ["Pour économiser la batterie", "Pour empêcher un accès physique non autorisé à la session", "Pour accélérer l’ordinateur", "Pour masquer le fond d’écran"],
+        answer: 1,
+        explanation: "Un accès physique permet d’installer un logiciel malveillant ou de voler des fichiers en quelques secondes.",
+    },
 ];
+
+const QUESTIONS_PER_ROUND = 10;
+let activeQuestions = [];
 
 const form = document.querySelector("#quiz-form");
 const questionsContainer = document.querySelector("#questions");
@@ -73,11 +106,43 @@ const scoreHeading = document.querySelector("#score-heading");
 const scoreMessage = document.querySelector("#score-message");
 const reviewList = document.querySelector("#review-list");
 const restartButton = document.querySelector("#restart-quiz");
+const bestScoreEl = document.querySelector("#best-score");
+
+function shuffle(array) {
+    const copy = [...array];
+    for (let index = copy.length - 1; index > 0; index -= 1) {
+        const swap = Math.floor(Math.random() * (index + 1));
+        [copy[index], copy[swap]] = [copy[swap], copy[index]];
+    }
+    return copy;
+}
+
+function startRound() {
+    activeQuestions = shuffle(questions).slice(0, QUESTIONS_PER_ROUND);
+    renderQuestions();
+}
+
+function readBestScore() {
+    try { return Number(localStorage.getItem("cybersafe-best-score")) || 0; } catch { return 0; }
+}
+
+function saveBestScore(score) {
+    try { localStorage.setItem("cybersafe-best-score", String(score)); } catch { /* stockage indisponible */ }
+}
+
+function showBestScore() {
+    if (!bestScoreEl) return;
+    const best = readBestScore();
+    if (best > 0) {
+        bestScoreEl.textContent = `🏆 Meilleur score : ${best} / ${QUESTIONS_PER_ROUND}`;
+        bestScoreEl.hidden = false;
+    }
+}
 
 function renderQuestions() {
     questionsContainer.replaceChildren();
 
-    questions.forEach((item, questionIndex) => {
+    activeQuestions.forEach((item, questionIndex) => {
         const fieldset = document.createElement("fieldset");
         fieldset.className = "quiz-question";
         fieldset.dataset.questionIndex = String(questionIndex);
@@ -109,17 +174,18 @@ function renderQuestions() {
 }
 
 function updateAnsweredCount() {
-    const answered = questions.filter((_, index) =>
+    const answered = activeQuestions.filter((_, index) =>
         form.querySelector(`input[name="question-${index}"]:checked`),
     ).length;
-    status.textContent = `${answered} / ${questions.length} réponse(s) sélectionnée(s).`;
-    progressCount.textContent = `${answered} / ${questions.length}`;
+    status.textContent = `${answered} / ${activeQuestions.length} réponse(s) sélectionnée(s).`;
+    progressCount.textContent = `${answered} / ${activeQuestions.length}`;
+    progressBar.setAttribute("aria-valuemax", String(activeQuestions.length));
     progressBar.setAttribute("aria-valuenow", String(answered));
-    progressFill.style.width = `${answered / questions.length * 100}%`;
+    progressFill.style.width = `${answered / activeQuestions.length * 100}%`;
 }
 
 function showResults() {
-    const answers = questions.map((_, index) =>
+    const answers = activeQuestions.map((_, index) =>
         form.querySelector(`input[name="question-${index}"]:checked`),
     );
     const unansweredIndex = answers.findIndex((answer) => !answer);
@@ -129,19 +195,22 @@ function showResults() {
         return;
     }
 
-    const score = questions.reduce(
+    const score = activeQuestions.reduce(
         (total, question, index) => total + (Number(answers[index].value) === question.answer ? 1 : 0),
         0,
     );
-    scoreHeading.textContent = `Votre score : ${score} / ${questions.length}`;
-    scoreMessage.textContent = score === questions.length
+    scoreHeading.textContent = `Votre score : ${score} / ${activeQuestions.length}`;
+    scoreMessage.textContent = score === activeQuestions.length
         ? "Excellent résultat : vous maîtrisez les notions abordées."
         : score >= 7
             ? "Bon résultat : relisez les explications pour consolider vos réflexes."
             : "Continuez à apprendre : les explications ci-dessous reprennent les bons réflexes.";
 
+    saveBestScore(Math.max(score, readBestScore()));
+    showBestScore();
+
     reviewList.replaceChildren();
-    questions.forEach((question, index) => {
+    activeQuestions.forEach((question, index) => {
         const correct = Number(answers[index].value) === question.answer;
         const item = document.createElement("li");
         item.className = `review-item ${correct ? "correct" : "incorrect"}`;
@@ -172,8 +241,9 @@ restartButton.addEventListener("click", () => {
     form.reset();
     resultSection.classList.add("is-hidden");
     submitButton.disabled = false;
-    renderQuestions();
+    startRound();
     form.querySelector("input").focus();
 });
 
-renderQuestions();
+startRound();
+showBestScore();

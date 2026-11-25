@@ -4,22 +4,32 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Apprenez à reconnaître les indices de phishing avec des exemples fictifs et interactifs.">
+    <meta property="og:title" content="Reconnaître le phishing — CyberSafe">
+    <meta property="og:description" content="Exemples fictifs et analyses pédagogiques interactives.">
+    <meta property="og:type" content="website">
     <title>Reconnaître le phishing — CyberSafe</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
     <script src="js/phishing.js" defer></script>
 </head>
 <body>
     <header class="site-header">
         <div class="container nav-content">
             <a class="logo" href="index.html" aria-label="CyberSafe, accueil"><span aria-hidden="true">◈</span> CyberSafe</a>
-            <nav aria-label="Navigation principale">
-                <ul class="nav-links">
-                    <li><a href="index.html">Accueil</a></li>
-                    <li><a href="password.html">Mots de passe</a></li>
-                    <li><a class="active" aria-current="page" href="phishing.html">Phishing</a></li>
-                    <li><a href="quiz.html">Quiz</a></li>
-                </ul>
-            </nav>
+            <div class="header-tools">
+                <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="password.html">Mots de passe</a></li>
+                        <li><a class="active" aria-current="page" href="phishing.html">Phishing</a></li>
+                        <li><a href="wifi.html">Wi-Fi & réseaux</a></li>
+                        <li><a href="quiz.html">Quiz</a></li>
+                    </ul>
+                </nav>
+                <button class="icon-button" id="theme-toggle" type="button" aria-label="Activer le mode clair">☀️</button>
+                <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">☰</button>
+            </div>
         </div>
     </header>
     <main>
@@ -76,8 +86,31 @@
                     </article>
                 </div>
             </div>
+            <div class="panel">
+                <h2>Entraînement : quel est le vrai site de banque ?</h2>
+                <p class="muted">Deux adresses s’affichent. Choisissez celle qui semble légitime — puis vérifiez l’explication. Les noms sont fictifs.</p>
+                <div class="bank-urls">
+                    <div class="bank-url">
+                        <span>https://www.banque-nord.fr/connexion</span>
+                        <button class="button bank-verify" type="button" data-bank-choice="real">C’est celle-ci</button>
+                    </div>
+                    <div class="bank-url">
+                        <span>https://www.banque-nord.securite-verification.com/login</span>
+                        <button class="button bank-verify" type="button" data-bank-choice="fake">C’est celle-ci</button>
+                    </div>
+                </div>
+                <div class="analysis is-hidden" id="bank-analysis" aria-live="polite">
+                    <strong>Explication :</strong>
+                    <ul>
+                        <li>Le domaine officiel est <code>banque-nord.fr</code> : c’est ce qui se trouve juste avant la première barre oblique qui compte.</li>
+                        <li>Dans la seconde adresse, le domaine réel est <code>securite-verification.com</code> : « banque-nord » n’est qu’un sous-domaine piégeux.</li>
+                        <li>En cas de doute, tapez vous-même l’adresse officielle dans le navigateur ou utilisez votre application.</li>
+                    </ul>
+                </div>
+                <p class="helper-text bank-result" id="bank-result" aria-live="polite"></p>
+            </div>
         </section>
     </main>
-    <footer class="site-footer"><div class="container footer-content"><a class="logo" href="index.html"><span aria-hidden="true">◈</span> CyberSafe</a><p>Exemples fictifs à but pédagogique — aucun lien externe n’est utilisé.</p></div></footer>
+    <footer class="site-footer"><div class="container footer-content"><a class="logo" href="index.html"><span aria-hidden="true">◈</span> CyberSafe</a><p><a class="text-link" href="index.html">Accueil</a> · <a class="text-link" href="password.html">Mots de passe</a> · <a class="text-link" href="wifi.html">Wi-Fi</a> · <a class="text-link" href="quiz.html">Quiz</a> — Exemples fictifs à but pédagogique, aucun lien externe n’est utilisé.</p></div></footer>
 </body>
 </html>
