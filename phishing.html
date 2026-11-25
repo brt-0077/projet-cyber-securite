@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Apprenez à reconnaître les indices de phishing avec des exemples fictifs et interactifs.">
+    <title>Reconnaître le phishing — CyberSafe</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/phishing.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-content">
+            <a class="logo" href="index.html" aria-label="CyberSafe, accueil"><span aria-hidden="true">◈</span> CyberSafe</a>
+            <nav aria-label="Navigation principale">
+                <ul class="nav-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="password.html">Mots de passe</a></li>
+                    <li><a class="active" aria-current="page" href="phishing.html">Phishing</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="page-intro container">
+            <p class="eyebrow">Sensibilisation · 02</p>
+            <h1>Repérez les signaux du <span class="gradient-text">phishing</span></h1>
+            <p>Le phishing (hameçonnage) cherche à vous pousser à révéler des informations ou à effectuer une action. Un message peut sembler légitime : prenez le temps de vérifier.</p>
+            <img class="page-banner" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=70" alt="Panneau de cybersécurité avec cadenas et bouclier affichés sur un écran" loading="lazy">
+        </section>
+        <section class="content-section container">
+            <div class="panel">
+                <h2>Quelques réflexes utiles</h2>
+                <ul class="criteria-list">
+                    <li>Vérifiez l’adresse complète de l’expéditeur.</li>
+                    <li>Méfiez-vous de l’urgence ou des menaces.</li>
+                    <li>Ne communiquez pas vos codes depuis un lien reçu.</li>
+                    <li>Contactez l’organisme par un canal officiel connu.</li>
+                </ul>
+                <p class="notice">Les exemples ci-dessous sont fictifs. Les indices présentés aident à réfléchir, mais aucun signe isolé ne prouve qu’un message est frauduleux et cette page n’est pas un détecteur automatique.</p>
+            </div>
+            <div class="panel">
+                <h2>Analysez les exemples</h2>
+                <p class="muted">Lisez le message puis demandez à afficher les indices à examiner.</p>
+                <div class="message-list">
+                    <article class="message-card">
+                        <h3>Exemple 1 — Alerte de compte</h3>
+                        <div class="message-meta"><span><strong>De :</strong> « Assistance compte » (expéditeur fictif)</span><span><strong>Objet :</strong> Action immédiate requise</span></div>
+                        <p class="message-body">Votre compte fictif sera suspendu aujourd’hui. Confirmez vos informations sans attendre pour conserver l’accès.</p>
+                        <button class="button" type="button" aria-expanded="false" aria-controls="analysis-1" data-analysis="analysis-1">Analyser cet exemple</button>
+                        <div class="analysis is-hidden" id="analysis-1" aria-live="polite">
+                            <strong>Indices à examiner :</strong>
+                            <ul><li>Une échéance très courte crée un sentiment d’urgence.</li><li>La menace de suspension pousse à agir sans vérifier.</li><li>Une demande d’informations doit être vérifiée via le site ou l’application officielle, saisis directement.</li></ul>
+                        </div>
+                    </article>
+                    <article class="message-card">
+                        <h3>Exemple 2 — Faux gain</h3>
+                        <div class="message-meta"><span><strong>De :</strong> « Équipe récompenses » (expéditeur fictif)</span><span><strong>Objet :</strong> Vous avez été sélectionné</span></div>
+                        <p class="message-body">Félicitations ! Vous avez remporté un cadeau inattendu. Répondez avec vos coordonnées pour le recevoir.</p>
+                        <button class="button" type="button" aria-expanded="false" aria-controls="analysis-2" data-analysis="analysis-2">Analyser cet exemple</button>
+                        <div class="analysis is-hidden" id="analysis-2" aria-live="polite">
+                            <strong>Indices à examiner :</strong>
+                            <ul><li>Une récompense inattendue peut servir d’appât.</li><li>Le message ne précise pas clairement le contexte du tirage.</li><li>Il demande des coordonnées : ne transmettez pas de données avant d’avoir vérifié l’organisme par un canal indépendant.</li></ul>
+                        </div>
+                    </article>
+                    <article class="message-card">
+                        <h3>Exemple 3 — Document partagé</h3>
+                        <div class="message-meta"><span><strong>De :</strong> « Collaboration » (expéditeur fictif)</span><span><strong>Objet :</strong> Document à consulter</span></div>
+                        <p class="message-body">Un document vous attend. Ouvrez la pièce jointe et connectez-vous pour le consulter. Vous ne reconnaissez pas l’expéditeur ? Vérifiez avant toute action.</p>
+                        <button class="button" type="button" aria-expanded="false" aria-controls="analysis-3" data-analysis="analysis-3">Analyser cet exemple</button>
+                        <div class="analysis is-hidden" id="analysis-3" aria-live="polite">
+                            <strong>Indices à examiner :</strong>
+                            <ul><li>Un document inattendu peut cacher une pièce jointe dangereuse ou une fausse page de connexion.</li><li>Le contexte et l’identité de l’expéditeur sont à confirmer.</li><li>Contactez la personne par un moyen déjà connu avant d’ouvrir le fichier.</li></ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-content"><a class="logo" href="index.html"><span aria-hidden="true">◈</span> CyberSafe</a><p>Exemples fictifs à but pédagogique — aucun lien externe n’est utilisé.</p></div></footer>
+</body>
+</html>

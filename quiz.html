@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Testez vos connaissances en cybersécurité avec le quiz CyberSafe de dix questions.">
+    <title>Quiz cybersécurité — CyberSafe</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/quiz.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-content">
+            <a class="logo" href="index.html" aria-label="CyberSafe, accueil"><span aria-hidden="true">◈</span> CyberSafe</a>
+            <nav aria-label="Navigation principale">
+                <ul class="nav-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="password.html">Mots de passe</a></li>
+                    <li><a href="phishing.html">Phishing</a></li>
+                    <li><a class="active" aria-current="page" href="quiz.html">Quiz</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="page-intro container">
+            <p class="eyebrow">Testez-vous · 03</p>
+            <h1>Le quiz <span class="gradient-text">CyberSafe</span></h1>
+            <p>Dix questions pour réviser les bons réflexes. Choisissez une réponse pour chaque question, puis consultez votre score et les explications.</p>
+            <img class="page-banner" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=70" alt="Écran affichant du code et des données de sécurité" loading="lazy">
+        </section>
+        <section class="content-section container">
+            <div class="panel">
+                <div class="quiz-progress">
+                    <div class="meter-heading">
+                        <span id="quiz-progress-label">Réponses complétées</span>
+                        <output id="quiz-progress-count" for="quiz-progress-bar">0 / 10</output>
+                    </div>
+                    <div class="progress-track" id="quiz-progress-bar" role="progressbar" aria-label="Progression du quiz" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+                        <div class="progress-bar" id="quiz-progress-fill" data-level="strong"></div>
+                    </div>
+                </div>
+                <form id="quiz-form" class="quiz-form" novalidate>
+                    <div id="questions"></div>
+                    <div class="quiz-actions">
+                        <button class="button" id="submit-quiz" type="submit">Corriger mes réponses</button>
+                        <p class="quiz-status" id="quiz-status" aria-live="polite">Chargement du quiz…</p>
+                    </div>
+                </form>
+                <section class="result-box is-hidden" id="quiz-result" aria-live="polite" tabindex="-1">
+                    <h2 id="score-heading"></h2>
+                    <p id="score-message"></p>
+                    <h3>Correction détaillée</h3>
+                    <ol class="review-list" id="review-list"></ol>
+                    <button class="button button-secondary" id="restart-quiz" type="button">Recommencer le quiz</button>
+                </section>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-content"><a class="logo" href="index.html"><span aria-hidden="true">◈</span> CyberSafe</a><p>Quiz pédagogique — prenez le temps de lire les explications après la correction.</p></div></footer>
+</body>
+</html>
