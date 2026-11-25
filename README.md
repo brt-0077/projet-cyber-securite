@@ -99,3 +99,4 @@ CyberSafe/
 - Nouvelle image de bannière pour la page phishing, en lien direct avec la cybersécurité (cadenas et bouclier sur un écran).
 - Mise à jour des textes alternatifs (`alt`) pour refléter les nouvelles images.
 - Vérification de chaque nouvelle URL d’image avant de l’intégrer au site.
+- Passage en revue de toutes les images du site : les deux cartes Unsplash cassées de la page d’accueil (cadenas et phishing) ont été remplacées par des images vérifiées. Toutes les images des cinq pages sont désormais accessibles (HTTP 200).
