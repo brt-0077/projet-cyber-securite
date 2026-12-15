@@ -42,6 +42,13 @@ if (navToggle && siteNav) {
             navToggle.focus();
         }
     });
+    document.addEventListener("click", (event) => {
+        if (siteNav.classList.contains("open")
+            && !siteNav.contains(event.target)
+            && !navToggle.contains(event.target)) {
+            setMenuOpen(false);
+        }
+    });
     window.addEventListener("resize", () => {
         if (window.innerWidth > 760) setMenuOpen(false);
     });

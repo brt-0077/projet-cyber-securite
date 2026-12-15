@@ -27,4 +27,8 @@ for (const f of ["index.html", "password.html", "phishing.html", "quiz.html", "w
 if (!index.includes("cybermalveillance.gouv.fr") || !index.includes("cert.ssi.gouv.fr") || !index.includes("cnil.fr")) {
     throw new Error("index.html missing official resources");
 }
+const css = fs.readFileSync("css/style.css", "utf8");
+for (const t of ["@media (max-width: 760px)", "min-height: 44px", "overflow-wrap: anywhere", "max-height: calc(100vh - 68px)"]) {
+    if (!css.includes(t)) throw new Error("style.css missing mobile usability rule: " + t);
+}
 console.log("ALL CHECKS OK");

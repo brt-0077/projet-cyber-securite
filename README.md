@@ -120,8 +120,9 @@ CyberSafe/
 - Renforcement du générateur : tirage cryptographique sans biais modulo significatif et option pour exclure les caractères ambigus.
 - Ajout d’une estimation pédagogique locale de réserve d’entropie sur la page du testeur.
 - Ajout de ressources officielles vers le CERT-FR, Cybermalveillance.gouv.fr et la CNIL.
+- Adaptation mobile complète : en-tête compact, menu avec défilement limité, boutons tactiles, formulaires empilés, quiz et scénarios pleine largeur, ajustement du générateur, des URLs bancaires, du mini-jeu et de la check-list.
 
 ## Vérifications effectuées
 
 - Syntaxe JavaScript contrôlée avec `node --check` pour les quatre scripts.
-- Script `check.js` vérifiant la présence du menu, du thème, des liens Wi-Fi, du favicon, de `aria-current`, du lien d’accès rapide, des nouvelles fonctions et des ressources officielles.
+- Script `check.js` vérifiant la présence du menu, du thème, des liens Wi-Fi, du favicon, de `aria-current`, du lien d’accès rapide, des nouvelles fonctions, des ressources officielles et des règles principales d’utilisabilité mobile.
