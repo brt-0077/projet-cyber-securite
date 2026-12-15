@@ -76,9 +76,9 @@ CyberSafe/
 
 ## Améliorations possibles
 
-- Ajouter un menu compact adapté aux très petits écrans.
-- Compléter les vérifications d’accessibilité avec des tests clavier et lecteur d’écran.
-- Ajouter davantage de scénarios fictifs et de ressources pédagogiques vérifiées.
+- Ajouter davantage de scénarios fictifs.
+- Compléter les tests navigateur automatisés sur les interactions et les petits écrans.
+- Ajouter une version hors ligne via une application web progressive.
 
 
 ## Journal de bord
@@ -111,3 +111,17 @@ CyberSafe/
 - Ajout du jeu « Spot the phish » et d’une check-list de sécurité interactive sur l’accueil.
 - Ajout d’une recherche instantanée dans le glossaire et d’un exercice de détection de fausse URL de banque sur la page phishing.
 - Vérifications du jour : `node --check` sur les quatre fichiers JavaScript, contrôle automatique de la cohérence des pages (présence du menu, du thème, du lien Wi-Fi, du favicon et de l’attribut `aria-current`) et de l’implémentation des nouvelles fonctionnalités (générateur, meilleur score du quiz, check-list, jeu Spot the phish, scénario banque).
+
+### Jour 3 — Accessibilité, fiabilité et contenu
+
+- Correction du message de soumission incomplète du quiz : il utilise désormais le nombre réel de questions du tour.
+- Ajout d’un lien d’accès rapide au contenu principal sur toutes les pages.
+- Amélioration du menu mobile : touche Échap, mise à jour de l’état accessible, fermeture lors d’un clic ou d’un redimensionnement et blocage du défilement ouvert.
+- Renforcement du générateur : tirage cryptographique sans biais modulo significatif et option pour exclure les caractères ambigus.
+- Ajout d’une estimation pédagogique locale de réserve d’entropie sur la page du testeur.
+- Ajout de ressources officielles vers le CERT-FR, Cybermalveillance.gouv.fr et la CNIL.
+
+## Vérifications effectuées
+
+- Syntaxe JavaScript contrôlée avec `node --check` pour les quatre scripts.
+- Script `check.js` vérifiant la présence du menu, du thème, des liens Wi-Fi, du favicon, de `aria-current`, du lien d’accès rapide, des nouvelles fonctions et des ressources officielles.

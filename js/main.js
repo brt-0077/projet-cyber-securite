@@ -20,17 +20,30 @@ if (themeButton) {
 const navToggle = document.querySelector("#nav-toggle");
 const siteNav = document.querySelector("#site-nav");
 if (navToggle && siteNav) {
-    navToggle.addEventListener("click", () => {
-        const isOpen = siteNav.classList.toggle("open");
+    const setMenuOpen = (isOpen) => {
+        siteNav.classList.toggle("open", isOpen);
         navToggle.setAttribute("aria-expanded", String(isOpen));
         navToggle.textContent = isOpen ? "✕" : "☰";
+        navToggle.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
+        document.body.classList.toggle("menu-open", isOpen);
+    };
+
+    navToggle.addEventListener("click", () => {
+        setMenuOpen(navToggle.getAttribute("aria-expanded") !== "true");
     });
     siteNav.addEventListener("click", (event) => {
         if (event.target.matches("a") && siteNav.classList.contains("open")) {
-            siteNav.classList.remove("open");
-            navToggle.setAttribute("aria-expanded", "false");
-            navToggle.textContent = "☰";
+            setMenuOpen(false);
         }
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && siteNav.classList.contains("open")) {
+            setMenuOpen(false);
+            navToggle.focus();
+        }
+    });
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 760) setMenuOpen(false);
     });
 }
 

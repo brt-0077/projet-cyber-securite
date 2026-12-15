@@ -17,7 +17,14 @@ for (const t of ["cybersafe-theme", "cybersafe-checklist", "phish-score", "gloss
     if (!main.includes(t)) throw new Error("main.js missing " + t);
 }
 const pass = fs.readFileSync("js/password.js", "utf8");
-if (!pass.includes("getRandomValues") || !pass.includes("generator-copy")) throw new Error("password.js missing generator");
+if (!pass.includes("getRandomValues") || !pass.includes("generator-copy") || !pass.includes("generator-ambiguous")) throw new Error("password.js missing generator");
 const phish = fs.readFileSync("js/phishing.js", "utf8");
 if (!phish.includes("bank-result")) throw new Error("phishing.js missing bank scenario");
+for (const f of ["index.html", "password.html", "phishing.html", "quiz.html", "wifi.html", "jour-1.html"]) {
+    const h = fs.readFileSync(f, "utf8");
+    if (!h.includes('class="skip-link"') || !h.includes('id="main-content"')) throw new Error(f + " missing accessibility skip link");
+}
+if (!index.includes("cybermalveillance.gouv.fr") || !index.includes("cert.ssi.gouv.fr") || !index.includes("cnil.fr")) {
+    throw new Error("index.html missing official resources");
+}
 console.log("ALL CHECKS OK");

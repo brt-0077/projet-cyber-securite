@@ -3,12 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Journal de projet CyberSafe : bilan des réalisations du jour 1 et du jour 2.">
+    <meta name="description" content="Journal de projet CyberSafe : bilan des réalisations du jour 1, du jour 2 et du jour 3.">
     <title>Journal de projet | CyberSafe</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
     <header class="site-header">
         <div class="container nav-content">
             <a class="logo" href="index.html" aria-label="CyberSafe, accueil"><span aria-hidden="true">◈</span> CyberSafe</a>
@@ -27,9 +29,9 @@
             </div>
         </div>
     </header>
-    <main>
+    <main id="main-content">
         <section class="page-intro container">
-            <p class="eyebrow">Journal de projet · Jour 1 &amp; Jour 2</p>
+            <p class="eyebrow">Journal de projet · Jour 1, Jour 2 &amp; Jour 3</p>
             <h1>CyberSafe : <span class="gradient-text">bilan de la journée</span></h1>
             <p>Cette première journée a permis de construire la base du site et de mettre en place ses principales activités pédagogiques.</p>
         </section>
@@ -85,12 +87,25 @@
                     <li><strong>Vérification automatique :</strong> syntaxe `node --check` des quatre scripts, et script de contrôle de cohérence (menu, thème, lien Wi-Fi, favicon, `aria-current`, présence du générateur, du meilleur score, de la check-list, du jeu et du scénario banque) : tout est validé.</li>
                 </ul>
             </article>
+
+            <article class="panel" style="margin-top: 20px;">
+                <h2>Jour 3 — Accessibilité, fiabilité et contenu</h2>
+                <ul class="journal-list">
+                    <li><strong>Correction du quiz :</strong> le message de soumission incomplète utilise désormais le nombre réel de questions du tour, soit dix questions, au lieu de compter toutes les questions disponibles.</li>
+                    <li><strong>Navigation clavier :</strong> ajout d’un lien « Aller au contenu principal » sur toutes les pages, avec focus visible et fermeture du menu mobile avec la touche Échap.</li>
+                    <li><strong>Menu mobile amélioré :</strong> mise à jour dynamique de l’état accessible, blocage du défilement pendant l’ouverture, fermeture après sélection d’un lien ou redimensionnement.</li>
+                    <li><strong>Générateur renforcé :</strong> ajout d’une option pour exclure les caractères ambigus et remplacement du calcul modulo par un tirage aléatoire cryptographique sans biais significatif.</li>
+                    <li><strong>Estimation du mot de passe :</strong> affichage d’une estimation locale de réserve d’entropie basée sur la longueur et les types de caractères détectés.</li>
+                    <li><strong>Ressources officielles :</strong> ajout de liens vérifiés vers le CERT-FR, Cybermalveillance.gouv.fr et la CNIL.</li>
+                    <li><strong>Journal mis à jour :</strong> ajout de cette troisième journée et description des améliorations finales du projet.</li>
+                </ul>
+            </article>
         </section>
     </main>
     <footer class="site-footer">
         <div class="container footer-content">
             <a class="logo" href="index.html"><span aria-hidden="true">◈</span> CyberSafe</a>
-            <p>Journal de projet scolaire — Jour 1.</p>
+            <p>Journal de projet scolaire — Jours 1 à 3.</p>
         </div>
     </footer>
 </body>

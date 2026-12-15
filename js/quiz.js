@@ -190,7 +190,7 @@ function showResults() {
     );
     const unansweredIndex = answers.findIndex((answer) => !answer);
     if (unansweredIndex !== -1) {
-        status.textContent = `Répondez aux ${questions.length} questions. La question ${unansweredIndex + 1} est encore sans réponse.`;
+        status.textContent = `Répondez aux ${activeQuestions.length} questions. La question ${unansweredIndex + 1} est encore sans réponse.`;
         form.querySelector(`[data-question-index="${unansweredIndex}"]`).querySelector("input").focus();
         return;
     }

@@ -60,6 +60,24 @@ function evaluatePassword() {
     strengthBar.style.width = `${score * 20}%`;
     strengthBar.dataset.level = level;
     strengthTrack.setAttribute("aria-valuenow", String(score));
+
+    const estimatedEstimate = document.querySelector("#password-estimate");
+    if (estimatedEstimate) {
+        if (!value) {
+            estimatedEstimate.textContent = "Estimation : —";
+        } else {
+            const poolSize = (results.lowercase ? 26 : 0)
+                + (results.uppercase ? 26 : 0)
+                + (results.number ? 10 : 0)
+                + (results.symbol ? 32 : 0);
+            const entropy = poolSize > 0 ? value.length * Math.log2(poolSize) : 0;
+            estimatedEstimate.textContent = entropy < 50
+                ? "Estimation : faible réserve d’entropie"
+                : entropy < 75
+                    ? "Estimation : réserve d’entropie correcte"
+                    : "Estimation : forte réserve d’entropie";
+        }
+    }
     updateAdvice(value, results);
 }
 
@@ -77,6 +95,7 @@ const generatorLengthValue = document.querySelector("#generator-length-value");
 const generatorUpper = document.querySelector("#generator-upper");
 const generatorNumber = document.querySelector("#generator-number");
 const generatorSymbol = document.querySelector("#generator-symbol");
+const generatorAmbiguous = document.querySelector("#generator-ambiguous");
 const generatorOutput = document.querySelector("#generator-output");
 const generatorGenerate = document.querySelector("#generator-generate");
 const generatorCopy = document.querySelector("#generator-copy");
@@ -84,8 +103,11 @@ const generatorStatus = document.querySelector("#generator-status");
 
 if (generatorOutput) {
     const randomInt = (max) => {
+        const limit = Math.floor(0x100000000 / max) * max;
         const random = new Uint32Array(1);
-        crypto.getRandomValues(random);
+        do {
+            crypto.getRandomValues(random);
+        } while (random[0] >= limit);
         return random[0] % max;
     };
 
@@ -106,15 +128,18 @@ if (generatorOutput) {
 
     const generatePassword = () => {
         const length = Number(generatorLength.value);
-        const lower = "abcdefghijkmnopqrstuvwxyz";
-        const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
-        const digits = "23456789";
+        const lower = "abcdefghijklmnopqrstuvwxyz";
+        const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const digits = "0123456789";
         const symbols = "!@#$%*+-?";
+        const ambiguousFiltered = (characters) => generatorAmbiguous?.checked
+            ? characters.replace(/[O0l1I]/g, "")
+            : characters;
 
-        const pools = [lower];
-        if (generatorUpper.checked) pools.push(upper);
-        if (generatorNumber.checked) pools.push(digits);
-        if (generatorSymbol.checked) pools.push(symbols);
+        const pools = [ambiguousFiltered(lower)];
+        if (generatorUpper.checked) pools.push(ambiguousFiltered(upper));
+        if (generatorNumber.checked) pools.push(ambiguousFiltered(digits));
+        if (generatorSymbol.checked) pools.push(ambiguousFiltered(symbols));
 
         let password = pools.map((pool) => pick(pool, 1)).join("");
         password += pick(pools.join(""), Math.max(0, length - password.length));
@@ -130,6 +155,7 @@ if (generatorOutput) {
     generatorUpper.addEventListener("change", generatePassword);
     generatorNumber.addEventListener("change", generatePassword);
     generatorSymbol.addEventListener("change", generatePassword);
+    generatorAmbiguous?.addEventListener("change", generatePassword);
 
     generatorCopy.addEventListener("click", async () => {
         if (!generatorOutput.value) {
