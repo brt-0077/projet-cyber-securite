@@ -15,7 +15,10 @@ CyberSafe est un site web pédagogique de sensibilisation à la cybersécurité.
 - **Testeur de mots de passe** : évaluation indicative en local, avec critères, niveau, conseils, générateur de mot de passe et copie.
 - **Phishing** : exemples fictifs accompagnés d’analyses pédagogiques interactives et d’un exercice de détection de fausse URL de banque.
 - **Wi-Fi & réseaux** : bons et mauvais réflexes sur les réseaux publics et à la maison.
-- **Quiz** : dix questions tirées au hasard parmi quinze, progression, meilleur score conservé, correction expliquée et redémarrage.
+- **Quiz** : parties configurables, thèmes disponibles, ordre aléatoire, meilleurs scores conservés et correction expliquée.
+- **Simulateur d’incident** : trois situations réelles avec priorisation des réponses, score et badge imprimable.
+- **Progression locale** : badges pour les mots de passe, le quiz et les incidents.
+- **Mode hors ligne** : manifeste PWA et service worker pour conserver les pages principales accessibles.
 - **Journal de projet** : bilan des réalisations des jours 1 et 2.
 
 ## Technologies et dépendances
@@ -40,6 +43,9 @@ CyberSafe/
 │   ├── password.js
 │   ├── phishing.js
 │   └── quiz.js
+├── incident.html
+├── manifest.json
+├── sw.js
 └── README.md
 ```
 
@@ -75,10 +81,7 @@ CyberSafe/
 - Vérifier la console du navigateur et confirmer dans les outils réseau qu’aucune saisie du testeur n’est transmise.
 
 ## Améliorations possibles
-
-- Ajouter davantage de scénarios fictifs.
 - Compléter les tests navigateur automatisés sur les interactions et les petits écrans.
-- Ajouter une version hors ligne via une application web progressive.
 
 
 ## Journal de bord
@@ -126,3 +129,16 @@ CyberSafe/
 
 - Syntaxe JavaScript contrôlée avec `node --check` pour les quatre scripts.
 - Script `check.js` vérifiant la présence du menu, du thème, des liens Wi-Fi, du favicon, de `aria-current`, du lien d’accès rapide, des nouvelles fonctions, des ressources officielles et des règles principales d’utilisabilité mobile.
+
+### Jour 4 — Parcours complet, simulateur et hors ligne
+
+- Renforcement de l’évaluation des mots de passe : détection des répétitions, suites numériques ou alphabétiques et mots fréquents.
+- Ajout d’un badge enregistré localement lorsque l’outil de mots de passe est utilisé.
+- Transformation du quiz en parcours configurable avec thèmes, rondes de 5, 10 ou 15 questions et meilleur score distinct selon le format.
+- Création d’une page « Incidents » proposant trois situations et des choix de réactions.
+- Ajout d’un score de simulateur, d’un badge obtenu après réussite et d’une impression pédagogique.
+- Ajout d’une progression locale sur l’accueil avec trois cartes de badges.
+- Ajout d’un exercice QR code dans la page phishing.
+- Ajout de conseils sur les réseaux sociaux, les deepfakes, les messages vocaux imités et les limites du VPN.
+- Ajout d’une PWA avec `manifest.json`, service worker et mise en cache des pages principales.
+- Mise à jour de la navigation, des liens internes et du journal de projet.

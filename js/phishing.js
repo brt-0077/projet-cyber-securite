@@ -28,3 +28,14 @@ if (bankResult) {
         });
     });
 }
+
+const qrResult = document.querySelector("#qr-result");
+if (qrResult) {
+    document.querySelectorAll("[data-qr-choice]").forEach((button) => {
+        button.addEventListener("click", () => {
+            qrResult.textContent = button.dataset.qrChoice === "official"
+                ? "✓ Le QR code doit conduire à un domaine que vous reconnaissez. Ici, exemple-gov.fr est fictivement présenté comme officiel."
+                : "✗ Attention : le domaine réel est cadeau-vip.net ; « exemple-gov » n’est qu’une partie trompeuse du sous-domaine.";
+        });
+    });
+}

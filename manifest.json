@@ -1,0 +1,17 @@
+{
+  "name": "CyberSafe",
+  "short_name": "CyberSafe",
+  "description": "Ateliers pédagogiques de sensibilisation à la cybersécurité.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

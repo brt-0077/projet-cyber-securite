@@ -3,12 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Testez vos connaissances en cybersécurité avec le quiz CyberSafe de dix questions.">
+    <meta name="description" content="Testez vos connaissances en cybersécurité avec le quiz configurable CyberSafe.">
     <meta property="og:title" content="Quiz cybersécurité — CyberSafe">
     <meta property="og:description" content="Dix questions tirées au hasard, score et correction détaillée.">
     <meta property="og:type" content="website">
     <title>Quiz cybersécurité — CyberSafe</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
     <script src="js/quiz.js" defer></script>
@@ -25,6 +26,7 @@
                         <li><a href="password.html">Mots de passe</a></li>
                         <li><a href="phishing.html">Phishing</a></li>
                         <li><a href="wifi.html">Wi-Fi & réseaux</a></li>
+                        <li><a href="incident.html">Incidents</a></li>
                         <li><a class="active" aria-current="page" href="quiz.html">Quiz</a></li>
                     </ul>
                 </nav>
@@ -37,8 +39,24 @@
         <section class="page-intro container">
             <p class="eyebrow">Testez-vous · 03</p>
             <h1>Le quiz <span class="gradient-text">CyberSafe</span></h1>
-            <p>Dix questions tirées au hasard parmi un bassin de quinze, pour réviser les bons réflexes autrement à chaque partie.</p>
+            <p>Choisissez un thème et une durée pour réviser les bons réflexes avec des questions tirées au hasard.</p>
             <p class="best-score" id="best-score" hidden>🏆 Meilleur score : —</p>
+            <div class="quiz-settings">
+                <label for="quiz-category">Thème</label>
+                <select class="text-input" id="quiz-category">
+                    <option value="all">Tous les thèmes</option>
+                    <option value="password">Mots de passe</option>
+                    <option value="phishing">Phishing</option>
+                    <option value="wifi">Wi-Fi & réseaux</option>
+                    <option value="devices">Appareils & données</option>
+                </select>
+                <label for="quiz-length">Nombre de questions</label>
+                <select class="text-input" id="quiz-length">
+                    <option value="5">5 questions</option>
+                    <option value="10" selected>10 questions</option>
+                    <option value="15">15 questions</option>
+                </select>
+            </div>
             <img class="page-banner" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=70" alt="Écran affichant du code et des données de sécurité" loading="lazy">
         </section>
         <section class="content-section container">

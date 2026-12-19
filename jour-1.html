@@ -3,9 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Journal de projet CyberSafe : bilan des réalisations du jour 1, du jour 2 et du jour 3.">
+    <meta name="description" content="Journal de projet CyberSafe : bilan des réalisations des jours 1 à 4.">
     <title>Journal de projet | CyberSafe</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 </head>
@@ -21,6 +22,7 @@
                         <li><a href="password.html">Mots de passe</a></li>
                         <li><a href="phishing.html">Phishing</a></li>
                         <li><a href="wifi.html">Wi-Fi & réseaux</a></li>
+                        <li><a href="incident.html">Incidents</a></li>
                         <li><a href="quiz.html">Quiz</a></li>
                     </ul>
                 </nav>
@@ -31,7 +33,7 @@
     </header>
     <main id="main-content">
         <section class="page-intro container">
-            <p class="eyebrow">Journal de projet · Jour 1, Jour 2 &amp; Jour 3</p>
+            <p class="eyebrow">Journal de projet · Jours 1 à 4</p>
             <h1>CyberSafe : <span class="gradient-text">bilan de la journée</span></h1>
             <p>Cette première journée a permis de construire la base du site et de mettre en place ses principales activités pédagogiques.</p>
         </section>
@@ -102,12 +104,29 @@
                     <li><strong>Journal mis à jour :</strong> ajout de cette troisième journée et description des améliorations finales du projet.</li>
                 </ul>
             </article>
+
+            <article class="panel" style="margin-top: 20px;">
+                <h2>Jour 4 — Parcours, incidents, hors ligne et fiabilité</h2>
+                <ul class="journal-list">
+                    <li><strong>Analyse du mot de passe renforcée :</strong> détection des suites courantes, des répétitions de caractères et des mots fréquemment utilisés comme « password », « azerty » ou « 1234 ».</li>
+                    <li><strong>Badge mots de passe :</strong> une génération locale ou une analyse fictive permet de faire progresser la page d’accueil.</li>
+                    <li><strong>Quiz configurable :</strong> choix du thème, durée de 5, 10 ou 15 questions, questions déjà catégorisées et meilleur score conservé séparément selon le format choisi.</li>
+                    <li><strong>Simulateur d’incident :</strong> nouvelle page dédiée avec trois situations, actions proposées, score, explication pédagogique et badge « Réponse aux incidents ».</li>
+                    <li><strong>Exercice QR phishing :</strong> entraînement à vérifier le domaine réel proposé après le scan d’un QR code suspect.</li>
+                    <li><strong>Vie privée, deepfakes et VPN :</strong> nouveaux conseils sur les réseaux sociaux, les messages vocaux imités, les contenus synthétiques et les limites d’un VPN.</li>
+                    <li><strong>Progression locale :</strong> ajout de badges persistants pour les mots de passe, le quiz et le simulateur d’incident.</li>
+                    <li><strong>Fonction d’impression :</strong> impression de la check-list et du badge ou de la fiche de réponse aux incidents.</li>
+                    <li><strong>Mode hors ligne PWA :</strong> ajout d’un manifeste, d’une icône, d’un nom d’application et d’un service worker mettant en cache les pages et scripts principaux.</li>
+                    <li><strong>Navigation enrichie :</strong> lien « Incidents » ajouté dans l’en-tête de toutes les pages.</li>
+                    <li><strong>Contrôles maintenus :</strong> vérification de syntaxe JavaScript, contrôle des liens internes, des scripts, du manifeste PWA, du simulateur et des nouvelles fonctionnalités.</li>
+                </ul>
+            </article>
         </section>
     </main>
     <footer class="site-footer">
         <div class="container footer-content">
             <a class="logo" href="index.html"><span aria-hidden="true">◈</span> CyberSafe</a>
-            <p>Journal de projet scolaire — Jours 1 à 3.</p>
+            <p>Journal de projet scolaire — Jours 1 à 4.</p>
         </div>
     </footer>
 </body>

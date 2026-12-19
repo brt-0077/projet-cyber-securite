@@ -23,6 +23,14 @@ function updateAdvice(value, results) {
     if (!value) {
         messages.push("Conseil : privilégiez une phrase de passe longue, unique et difficile à deviner.");
     } else {
+        const normalized = value.toLowerCase();
+        const commonPatterns = ["password", "azerty", "qwerty", "1234", "motdepasse", "admin"];
+        const repeated = /(.)\1{2,}/.test(value);
+        const sequential = /(abc|bcd|cde|def|123|234|345|456|567|678|789)/i.test(normalized);
+        const common = commonPatterns.some((pattern) => normalized.includes(pattern));
+        if (common) messages.push("Évitez les mots ou suites courants : ils apparaissent souvent dans les dictionnaires d’attaque.");
+        if (repeated) messages.push("Une répétition de caractères (aaa, 111…) réduit l’imprévisibilité.");
+        if (sequential) messages.push("Les suites alphabétiques ou numériques sont faciles à deviner.");
         if (!results.length) messages.push("Augmentez la longueur : visez au moins 12 caractères, voire davantage.");
         if (!results.lowercase || !results.uppercase || !results.number || !results.symbol) {
             messages.push("Variez les types de caractères, ou utilisez une phrase de passe longue et imprévisible.");
@@ -145,6 +153,7 @@ if (generatorOutput) {
         password += pick(pools.join(""), Math.max(0, length - password.length));
         generatorOutput.value = shuffle(password).slice(0, length);
         generatorStatus.textContent = "Exemple généré localement. Ne l’utilisez pas tel quel : recréez-en un dans un gestionnaire de mots de passe.";
+        try { localStorage.setItem("cybersafe-badge-password", "true"); } catch { /* stockage indisponible */ }
     };
 
     generatorLength.addEventListener("input", () => {

@@ -9,6 +9,7 @@
     <meta property="og:type" content="website">
     <title>Reconnaître le phishing — CyberSafe</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
     <script src="js/phishing.js" defer></script>
@@ -25,6 +26,7 @@
                         <li><a href="password.html">Mots de passe</a></li>
                         <li><a class="active" aria-current="page" href="phishing.html">Phishing</a></li>
                         <li><a href="wifi.html">Wi-Fi & réseaux</a></li>
+                        <li><a href="incident.html">Incidents</a></li>
                         <li><a href="quiz.html">Quiz</a></li>
                     </ul>
                 </nav>
@@ -109,6 +111,15 @@
                     </ul>
                 </div>
                 <p class="helper-text bank-result" id="bank-result" aria-live="polite"></p>
+            </div>
+            <div class="panel">
+                <h2>Exercice : un QR code suspect</h2>
+                <p class="muted">Dans la vie réelle, vérifiez l’adresse qui s’afficherait après le scan avant d’ouvrir une page. Quelle destination semble sûre ?</p>
+                <div class="bank-urls">
+                    <div class="bank-url"><span>https://exemple-gov.fr/connexion</span><button class="button bank-verify" type="button" data-qr-choice="official">C’est celle-ci</button></div>
+                    <div class="bank-url"><span>https://exemple-gov.cadeau-vip.net/cadeau</span><button class="button bank-verify" type="button" data-qr-choice="fake">C’est celle-ci</button></div>
+                </div>
+                <p class="helper-text" id="qr-result" aria-live="polite"></p>
             </div>
         </section>
     </main>

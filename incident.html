@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Simulateur pédagogique de réaction à un incident cyber.">
+    <title>Simulateur d’incident — CyberSafe</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+    <header class="site-header">
+        <div class="container nav-content">
+            <a class="logo" href="index.html" aria-label="CyberSafe, accueil"><span aria-hidden="true">◈</span> CyberSafe</a>
+            <div class="header-tools">
+                <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="password.html">Mots de passe</a></li>
+                        <li><a href="phishing.html">Phishing</a></li>
+                        <li><a href="wifi.html">Wi-Fi & réseaux</a></li>
+                        <li><a class="active" aria-current="page" href="incident.html">Incidents</a></li>
+                        <li><a href="quiz.html">Quiz</a></li>
+                    </ul>
+                </nav>
+                <button class="icon-button" id="theme-toggle" type="button" aria-label="Activer le mode clair">☀️</button>
+                <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">☰</button>
+            </div>
+        </div>
+    </header>
+    <main id="main-content">
+        <section class="page-intro container">
+            <p class="eyebrow">Simulateur · Réagir calmement</p>
+            <h1>Gérez une <span class="gradient-text">situation cyber</span></h1>
+            <p>Choisissez les actions dans l’ordre pour limiter les conséquences d’un incident fictif.</p>
+        </section>
+        <section class="content-section container">
+            <div class="panel" id="incident-simulator">
+                <div class="incident-progress" id="incident-progress">Situation 1 / 3</div>
+                <h2 id="incident-title"></h2>
+                <p class="muted" id="incident-description"></p>
+                <div class="incident-actions" id="incident-options"></div>
+                <p class="incident-feedback" id="incident-feedback" aria-live="polite"></p>
+                <div class="quiz-actions">
+                    <button class="button" id="incident-next" type="button" disabled>Situation suivante</button>
+                    <button class="button button-secondary" id="incident-restart" type="button">Recommencer</button>
+                </div>
+            </div>
+            <div class="panel is-hidden" id="incident-result" tabindex="-1">
+                <h2 id="incident-score"></h2>
+                <p id="incident-message"></p>
+                <button class="button" id="incident-certificate" type="button">Voir mon badge</button>
+                <button class="button button-secondary print-button" type="button">Imprimer la fiche</button>
+                <div class="progress-badge is-hidden" id="incident-badge">
+                    <strong>Badge Réponse aux incidents</strong>
+                    <span>Vous savez prioriser les mesures après un clic suspect ou une prise de contrôle.</span>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-content"><a class="logo" href="index.html"><span aria-hidden="true">◈</span> CyberSafe</a><p><a class="text-link" href="index.html">Accueil</a> · <a class="text-link" href="quiz.html">Quiz</a> — Simulateur fictif à but pédagogique.</p></div></footer>
+</body>
+</html>

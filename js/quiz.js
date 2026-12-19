@@ -91,7 +91,12 @@ const questions = [
     },
 ];
 
-const QUESTIONS_PER_ROUND = 10;
+const QUESTION_CATEGORIES = [
+    "password", "phishing", "devices", "devices", "password",
+    "wifi", "phishing", "devices", "devices", "password",
+    "password", "password", "devices", "phishing", "devices",
+];
+let QUESTIONS_PER_ROUND = 10;
 let activeQuestions = [];
 
 const form = document.querySelector("#quiz-form");
@@ -107,6 +112,13 @@ const scoreMessage = document.querySelector("#score-message");
 const reviewList = document.querySelector("#review-list");
 const restartButton = document.querySelector("#restart-quiz");
 const bestScoreEl = document.querySelector("#best-score");
+const categorySelect = document.querySelector("#quiz-category");
+const lengthSelect = document.querySelector("#quiz-length");
+
+const categorizedQuestions = questions.map((question, index) => ({
+    ...question,
+    category: QUESTION_CATEGORIES[index],
+}));
 
 function shuffle(array) {
     const copy = [...array];
@@ -118,16 +130,25 @@ function shuffle(array) {
 }
 
 function startRound() {
-    activeQuestions = shuffle(questions).slice(0, QUESTIONS_PER_ROUND);
+    QUESTIONS_PER_ROUND = Number(lengthSelect?.value || 10);
+    const selectedCategory = categorySelect?.value || "all";
+    const pool = categorizedQuestions.filter((question) =>
+        selectedCategory === "all" || question.category === selectedCategory,
+    );
+    const roundSize = Math.min(QUESTIONS_PER_ROUND, pool.length);
+    QUESTIONS_PER_ROUND = roundSize;
+    activeQuestions = shuffle(pool).slice(0, roundSize);
+    document.querySelector("#quiz-progress-count").textContent = `0 / ${roundSize}`;
+    document.querySelector("#quiz-progress-bar").setAttribute("aria-valuemax", String(roundSize));
     renderQuestions();
 }
 
 function readBestScore() {
-    try { return Number(localStorage.getItem("cybersafe-best-score")) || 0; } catch { return 0; }
+    try { return Number(localStorage.getItem(`cybersafe-best-score-${QUESTIONS_PER_ROUND}-${categorySelect?.value || "all"}`)) || 0; } catch { return 0; }
 }
 
 function saveBestScore(score) {
-    try { localStorage.setItem("cybersafe-best-score", String(score)); } catch { /* stockage indisponible */ }
+    try { localStorage.setItem(`cybersafe-best-score-${QUESTIONS_PER_ROUND}-${categorySelect?.value || "all"}`, String(score)); } catch { /* stockage indisponible */ }
 }
 
 function showBestScore() {
@@ -208,6 +229,21 @@ function showResults() {
 
     saveBestScore(Math.max(score, readBestScore()));
     showBestScore();
+
+    categorySelect?.addEventListener("change", () => {
+        form.reset();
+        resultSection.classList.add("is-hidden");
+        submitButton.disabled = false;
+        startRound();
+        showBestScore();
+    });
+    lengthSelect?.addEventListener("change", () => {
+        form.reset();
+        resultSection.classList.add("is-hidden");
+        submitButton.disabled = false;
+        startRound();
+        showBestScore();
+    });
 
     reviewList.replaceChildren();
     activeQuestions.forEach((question, index) => {
